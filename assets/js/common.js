@@ -15,6 +15,19 @@ $(document).ready(function () {
     $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
     $(this).parent().parent().find(".bibtex.hidden").toggleClass("open");
   });
+  // 20s fast-forward: open the inline player and start it; close pauses it
+  $("a.ff-btn").click(function () {
+    var panel = $(this).parent().parent().find(".ff-panel");
+    var video = panel.find("video").get(0);
+    panel.toggleClass("open");
+    $(this).toggleClass("active");
+    if (panel.hasClass("open")) {
+      video.currentTime = 0;
+      video.play();
+    } else {
+      video.pause();
+    }
+  });
   $("a").removeClass("waves-effect waves-light");
 
   // bootstrap-toc

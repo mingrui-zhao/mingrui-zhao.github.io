@@ -1430,3 +1430,69 @@ ninja-keys::part(ninja-input-wrapper) {
   background-color: var(--global-theme-color);
   color: var(--global-text-color);
 }
+
+
+// 20-sec preview button + inline player on publication entries
+.links a.ff-btn {
+  color: var(--global-theme-color) !important;
+  background: transparent;
+  border: 1px solid var(--global-theme-color) !important;
+  border-radius: 999px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+  &:hover,
+  &.active {
+    color: var(--global-bg-color) !important;
+    background-color: var(--global-theme-color);
+  }
+
+  // sparse "glow" strokes: five pairs of short dashes radiating from the pill
+  position: relative;
+  overflow: visible !important;
+  margin-left: 0.9rem;
+  margin-right: 0.9rem;
+  &::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    bottom: -12px;
+    left: -14px;
+    right: -14px;
+    pointer-events: none;
+    background-color: var(--global-theme-color);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20180%2050%22%20preserveAspectRatio%3D%22none%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%3E%3Cg%20vector-effect%3D%22non-scaling-stroke%22%3E%3Cpath%20vector-effect%3D%22non-scaling-stroke%22%20d%3D%22M10%209L6%204M14%207L10.5%202%22/%3E%3Cpath%20vector-effect%3D%22non-scaling-stroke%22%20d%3D%22M170%2041L174%2046M166%2043L169.5%2048%22/%3E%3Cpath%20vector-effect%3D%22non-scaling-stroke%22%20d%3D%22M166%207L169.5%202M170%209L174%204%22/%3E%3Cpath%20vector-effect%3D%22non-scaling-stroke%22%20d%3D%22M10%2041L6%2046M14%2043L10.5%2048%22/%3E%3Cpath%20vector-effect%3D%22non-scaling-stroke%22%20d%3D%22M8%2022.5L2%2021.5M8%2027.5L2%2028.5%22/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20180%2050%22%20preserveAspectRatio%3D%22none%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%3E%3Cg%20vector-effect%3D%22non-scaling-stroke%22%3E%3Cpath%20vector-effect%3D%22non-scaling-stroke%22%20d%3D%22M10%209L6%204M14%207L10.5%202%22/%3E%3Cpath%20vector-effect%3D%22non-scaling-stroke%22%20d%3D%22M170%2041L174%2046M166%2043L169.5%2048%22/%3E%3Cpath%20vector-effect%3D%22non-scaling-stroke%22%20d%3D%22M166%207L169.5%202M170%209L174%204%22/%3E%3Cpath%20vector-effect%3D%22non-scaling-stroke%22%20d%3D%22M10%2041L6%2046M14%2043L10.5%2048%22/%3E%3Cpath%20vector-effect%3D%22non-scaling-stroke%22%20d%3D%22M8%2022.5L2%2021.5M8%2027.5L2%2028.5%22/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    opacity: 0.75;
+    animation: ff-glow 3.2s ease-in-out infinite;
+  }
+}
+
+@keyframes ff-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links a.ff-btn::before {
+    animation: none;
+  }
+}
+
+.ff-panel {
+  display: none;
+  margin-top: 0.75rem;
+  text-align: center;
+  &.open {
+    display: block;
+  }
+}
